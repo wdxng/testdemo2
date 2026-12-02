@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kỷ Niệm 1 Năm Yêu Nhau • 365 Ngày Yêu Em</title>
+
+  <!-- Google Fonts: Be Vietnam Pro & Dancing Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Dancing+Script:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sakura: {
+              50: '#fff5f7',
+              100: '#ffe4e9',
+              200: '#fecdd6',
+              300: '#fda4b5',
+              400: '#fb718e',
+              500: '#f43f67',
+              600: '#e11d48',
+              700: '#be123c',
+              900: '#4a1525',
+            },
+          },
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            hand: ['"Dancing Script"', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- GSAP & ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* =========================================================
+       SAKURA PASTEL THEME & GLASSMORPHISM STYLES
+       ========================================================= */
+    :root {
+      --sakura-bg: #fff5f7;
+      --sakura-soft: #ffe4e9;
+      --sakura-accent: #e11d48;
+      --sakura-text: #4a1525;
+    }
+
+    body {
+      background: linear-gradient(180deg, #fff5f7 0%, #ffedf1 48%, #ffe4e9 100%);
+      color: var(--sakura-text);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 34px -8px rgba(225, 29, 72, 0.09),
+                  0 4px 12px -2px rgba(74, 21, 37, 0.04);
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(254, 205, 214, 0.95);
+      box-shadow: 0 10px 28px -6px rgba(225, 29, 72, 0.16);
+    }
+
+    /* Fixed Subtitle Badge: Starts at 62vh below "YÊU EM", docks to top: 18px with constant scale(1) */
+    #hero-subtitle {
+      position: fixed;
+      left: 50%;
+      top: 62vh;
+      transform: translate3d(-50%, 0, 0) scale(1);
+      z-index: 40;
+      white-space: nowrap;
+      font-size: 13px;
+      line-height: 1.25;
+      padding: 10px 22px;
+      will-change: top;
+    }
+
+    @media (max-width: 640px) {
+      #hero-subtitle {
+        font-size: 11px;
+        padding: 8px 16px;
+        letter-spacing: 0.14em;
+      }
+    }
+
+    /* Equalizer Bars Animation for Music Player */
+    @keyframes eqWave {
+      0%, 100% { height: 4px; }
+      50% { height: 15px; }
+    }
+    .eq-bar {
+      width: 3px;
+      height: 4px;
+      border-radius: 9999px;
+      background-color: #e11d48;
+      transition: height 0.2s ease;
+    }
+    .is-playing .eq-bar:nth-child(1) { animation: eqWave 0.72s ease-in-out infinite 0.0s; }
+    .is-playing .eq-bar:nth-child(2) { animation: eqWave 0.62s ease-in-out infinite 0.18s; }
+    .is-playing .eq-bar:nth-child(3) { animation: eqWave 0.82s ease-in-out infinite 0.08s; }
+    .is-playing .eq-bar:nth-child(4) { animation: eqWave 0.68s ease-in-out infinite 0.26s; }
+
+    /* Spinning Vinyl Animation */
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-vinyl {
+      animation: spinVinyl 6s linear infinite;
+    }
+    .paused-spin {
+      animation-play-state: paused;
+    }
+
+    /* Heart Node Pulse on Timeline */
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.35); }
+      50% { box-shadow: 0 0 0 11px rgba(225, 29, 72, 0); }
+    }
+    .timeline-heart-pulse {
+      animation: pulseRing 2.5s infinite;
+    }
+
+    /* =========================================================
+       3D ENVELOPE & HANDWRITTEN LETTER STYLES
+       ========================================================= */
+    .envelope-scene {
+      perspective: 1400px;
+      position: relative;
+      width: 100%;
+      max-width: 450px;
+      margin: 0 auto;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      height: 285px;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .envelope-wrapper:hover:not(.is-open) {
+      transform: translateY(-6px) rotateX(4deg);
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #ffe4e9 0%, #f9cfd8 100%);
+      border-radius: 20px;
+      box-shadow: 0 22px 46px -12px rgba(190, 18, 60, 0.18),
+                  0 6px 16px -4px rgba(74, 21, 37, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      z-index: 1;
+    }
+
+    /* Cream Ruled Handwritten Letter Paper */
+    .letter-sheet {
+      position: absolute;
+      left: 5%;
+      width: 90%;
+      bottom: 14px;
+      height: 245px;
+      background-color: #fffdf8;
+      background-image: repeating-linear-gradient(
+        transparent,
+        transparent 31px,
+        rgba(244, 63, 103, 0.16) 31px,
+        rgba(244, 63, 103, 0.16) 32px
+      );
+      background-position-y: 22px;
+      border-radius: 16px;
+      padding: 24px 26px;
+      box-shadow: 0 8px 24px rgba(74, 21, 37, 0.08);
+      border: 1px solid rgba(253, 164, 181, 0.45);
+      z-index: 2;
+      overflow: hidden;
+      transform: translateY(0) scale(0.96);
+      opacity: 0.96;
+      transition:
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.85s ease,
+        z-index 0s linear 0.3s;
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .pocket-left {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 52%;
+      height: 100%;
+      background: linear-gradient(135deg, #fff0f3 0%, #fbd3dc 100%);
+      clip-path: polygon(0 0, 100% 52%, 0 100%);
+    }
+
+    .pocket-right {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 52%;
+      height: 100%;
+      background: linear-gradient(225deg, #fff0f3 0%, #f9cad5 100%);
+      clip-path: polygon(100% 0, 0 52%, 100% 100%);
+    }
+
+    .pocket-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 62%;
+      background: linear-gradient(180deg, #ffe4e9 0%, #fbc7d4 100%);
+      clip-path: polygon(0 100%, 50% 12%, 100% 100%);
+      filter: drop-shadow(0 -3px 6px rgba(190, 18, 60, 0.07));
+    }
+
+    /* 3D Rotating Top Flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.3s;
+      z-index: 6;
+    }
+
+    .flap-front {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #fff5f7 0%, #fcd2dc 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      backface-visibility: hidden;
+      filter: drop-shadow(0 6px 10px rgba(190, 18, 60, 0.1));
+    }
+
+    .flap-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #f9c4d2 0%, #ffe4e9 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform: rotateX(180deg);
+      backface-visibility: hidden;
+    }
+
+    /* Heart Wax Seal */
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      width: 58px;
+      height: 58px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, #e11d48 0%, #9f1239 68%, #700d2a 100%);
+      box-shadow: 0 6px 14px rgba(159, 18, 57, 0.38),
+                  inset 0 2px 4px rgba(255, 210, 220, 0.38),
+                  inset 0 -3px 6px rgba(60, 5, 20, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 7;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+    }
+
+    .wax-seal::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border-radius: 9999px;
+      border: 1.5px dashed rgba(255, 228, 233, 0.4);
+    }
+
+    /* Open State */
+    .envelope-wrapper.is-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+      transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.22s;
+    }
+
+    .envelope-wrapper.is-open .wax-seal {
+      transform: translate(-50%, -50%) scale(0.35);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .envelope-wrapper.is-open .letter-sheet {
+      z-index: 10;
+      transform: translateY(-135px) scale(1.03);
+      height: auto;
+      min-height: 410px;
+      box-shadow: 0 24px 55px -10px rgba(74, 21, 37, 0.18),
+                  0 8px 20px -4px rgba(225, 29, 72, 0.12);
+      cursor: default;
+      transition:
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.32s,
+        height 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.32s,
+        box-shadow 0.85s ease 0.32s,
+        z-index 0s linear 0.32s;
+    }
+
+    @media (max-width: 640px) {
+      .envelope-wrapper {
+        height: 250px;
+      }
+      .envelope-wrapper.is-open .letter-sheet {
+        transform: translateY(-105px) scale(1.02);
+        min-height: 430px;
+        padding: 20px 18px;
+      }
+    }
+
+    /* Volume Slider */
+    input[type='range'].sakura-range {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #fecdd6;
+      height: 4px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type='range'].sakura-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background: #e11d48;
+      cursor: pointer;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fff5f7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #fda4b5;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #e11d48;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sakura-200 selection:text-sakura-900">
+
+  <!-- =========================================================
+       4. FLOATING HEARTS CANVAS (SYNCHRONIZED WITH REAL INTERACTION)
+       ========================================================= -->
+  <canvas
+    id="floatingHeartsCanvas"
+    class="fixed inset-0 w-full h-full pointer-events-none z-30"
+    aria-hidden="true"
+  ></canvas>
+
+  <!-- Fixed Dock-to-Top Subtitle Pill (Starts at 62vh below "YÊU EM", docks to top: 18px with constant size) -->
+  <div
+    id="hero-subtitle"
+    class="glass-pill rounded-full font-bold tracking-[0.2em] text-sakura-600 uppercase select-none"
+  >
+    KỶ NIỆM 1 NĂM - 365 NGÀY YÊU EM
+  </div>
+
+  <!-- =========================================================
+       1. HERO SECTION (180vh scroll container with sticky h-screen)
+       ========================================================= -->
+  <section id="hero-track" class="relative w-full h-[180vh]">
+    <div class="sticky top-0 left-0 w-full h-screen overflow-hidden flex flex-col items-center justify-center">
+      <!-- Ambient Pastel Glow Blobs -->
+      <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-sakura-200/45 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-sakura-300/35 blur-3xl"></div>
+
+      <!-- High-DPI Canvas for "YÊU EM" Heart Particles at 40% height -->
+      <canvas
+        id="heroHeartCanvas"
+        class="absolute inset-0 w-full h-full z-10 pointer-events-none"
+      ></canvas>
+
+      <!-- Scroll Down Indicator -->
+      <div
+        id="hero-scroll-hint"
+        class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 text-sakura-900/70"
+      >
+        <span class="text-xs tracking-widest uppercase font-medium">Cuộn xuống</span>
+        <div class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-sakura-600 animate-bounce">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. CONNECTED TIMELINE (6 MILESTONES + WINDING SVG THREAD)
+       ========================================================= -->
+  <section id="timeline-section" class="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <!-- Section Title -->
+    <div class="text-center max-w-2xl mx-auto mb-16 sm:mb-24 relative z-10">
+      <p class="text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase text-sakura-600 mb-3">
+        Hành Trình Của Chúng Ta
+      </p>
+      <h2 class="text-3xl sm:text-5xl font-extrabold text-sakura-900 mb-4 leading-tight">
+        Sáu Mảnh Ghép Đẹp Nhất
+      </h2>
+      <p class="text-sakura-900/75 text-sm sm:text-base leading-relaxed">
+        Mỗi khoảnh khắc đi qua đều được dệt lại bằng sợi chỉ yêu thương, để hôm nay nhìn lại, chúng ta vẫn mỉm cười vì đã chọn ở bên nhau.
+      </p>
+    </div>
+
+    <!-- Timeline Container -->
+    <div id="timeline-container" class="relative">
+      <!-- Dynamic Winding SVG Path -->
+      <svg
+        id="timeline-svg"
+        class="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="threadGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fda4b5" />
+            <stop offset="50%" stop-color="#e11d48" />
+            <stop offset="100%" stop-color="#fb718e" />
+          </linearGradient>
+        </defs>
+        <path
+          id="timeline-path-bg"
+          d=""
+          stroke="rgba(253, 164, 181, 0.4)"
+          stroke-width="3"
+          stroke-dasharray="6 8"
+          stroke-linecap="round"
+        />
+        <path
+          id="timeline-path-active"
+          d=""
+          stroke="url(#threadGradient)"
+          stroke-width="3.5"
+          stroke-linecap="round"
+        />
+      </svg>
+
+      <!-- 6 Milestones -->
+      <div class="space-y-20 sm:space-y-28 relative z-10">
+
+        <!-- MILESTONE 01 -->
+        <article class="milestone-item relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14 items-center">
+          <div class="milestone-node hidden md:flex items-center justify-center absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white border-2 border-sakura-500 text-sakura-600 timeline-heart-pulse z-20">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+          <!-- Image Card -->
+          <div class="milestone-image md:pr-6">
+            <button
+              type="button"
+              class="lightbox-trigger group relative block w-full overflow-hidden rounded-3xl shadow-xl shadow-sakura-600/10 border-4 border-white/90 focus:outline-none"
+              data-caption="01. Ngày Đầu Gặp Gỡ — Ánh mắt đầu tiên làm trái tim lỡ một nhịp."
+            >
+              <img
+                src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=80"
+                alt="Ngày Đầu Gặp Gỡ"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22600%22 viewBox=%220 0 800 600%22><rect width=%22800%22 height=%22600%22 fill=%22%23ffe4e9%22/><path d=%22M400 370 C320 300 260 250 260 195 C260 155 292 125 330 125 C362 125 388 145 400 172 C412 145 438 125 470 125 C508 125 540 155 540 195 C540 250 480 300 400 370 Z%22 fill=%22%23e11d48%22 opacity=%220.8%22/><text x=%22400%22 y=%22445%22 font-family=%22sans-serif%22 font-size=%2226%22 font-weight=%22bold%22 fill=%22%234a1525%22 text-anchor=%22middle%22>01. Ngày Đầu Gặp Gỡ</text></svg>';"
+                class="w-full h-64 sm:h-80 object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-sakura-900/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-end p-4">
+                <span class="px-3 py-1 rounded-full bg-white/90 text-sakura-900 text-xs font-medium backdrop-blur-sm">Phóng to ảnh</span>
+              </div>
+            </button>
+          </div>
+          <!-- Message Card (0.3s delay after image) -->
+          <div class="milestone-message md:pl-6">
+            <div class="glass-card rounded-2xl p-6 sm:p-8">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sakura-100 text-sakura-600 text-xs font-semibold tracking-wider uppercase mb-3">
+                <span>01</span> • <span>Ngày Đầu Tiên</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-bold text-sakura-900 mb-3">
+                Ngày Đầu Gặp Gỡ
+              </h3>
+              <p class="text-sakura-900/80 text-sm sm:text-base leading-relaxed">
+                Giữa bao nhiêu người lướt qua nhau mỗi ngày, thật kỳ diệu khi chúng ta lại dừng chân đúng lúc. Nụ cười nhẹ nhàng của em hôm ấy đã lặng lẽ viết nên trang đầu tiên cho câu chuyện đẹp nhất đời anh.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- MILESTONE 02 -->
+        <article class="milestone-item relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14 items-center">
+          <div class="milestone-node hidden md:flex items-center justify-center absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white border-2 border-sakura-500 text-sakura-600 timeline-heart-pulse z-20">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+          <!-- Image Card -->
+          <div class="milestone-image md:order-2 md:pl-6">
+            <button
+              type="button"
+              class="lightbox-trigger group relative block w-full overflow-hidden rounded-3xl shadow-xl shadow-sakura-600/10 border-4 border-white/90 focus:outline-none"
+              data-caption="02. Lần Hẹn Hò Đầu Tiên — Ly cà phê ấm và câu chuyện kéo dài bất tận."
+            >
+              <img
+                src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=900&q=80"
+                alt="Lần Hẹn Hò Đầu Tiên"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22600%22 viewBox=%220 0 800 600%22><rect width=%22800%22 height=%22600%22 fill=%22%23ffe4e9%22/><path d=%22M400 370 C320 300 260 250 260 195 C260 155 292 125 330 125 C362 125 388 145 400 172 C412 145 438 125 470 125 C508 125 540 155 540 195 C540 250 480 300 400 370 Z%22 fill=%22%23e11d48%22 opacity=%220.8%22/><text x=%22400%22 y=%22445%22 font-family=%22sans-serif%22 font-size=%2226%22 font-weight=%22bold%22 fill=%22%234a1525%22 text-anchor=%22middle%22>02. Lần Hẹn Hò Đầu Tiên</text></svg>';"
+                class="w-full h-64 sm:h-80 object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-sakura-900/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-end p-4">
+                <span class="px-3 py-1 rounded-full bg-white/90 text-sakura-900 text-xs font-medium backdrop-blur-sm">Phóng to ảnh</span>
+              </div>
+            </button>
+          </div>
+          <!-- Message Card -->
+          <div class="milestone-message md:order-1 md:pr-6">
+            <div class="glass-card rounded-2xl p-6 sm:p-8">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sakura-100 text-sakura-600 text-xs font-semibold tracking-wider uppercase mb-3">
+                <span>02</span> • <span>Tháng Thứ 2</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-bold text-sakura-900 mb-3">
+                Lần Hẹn Hò Đầu Tiên
+              </h3>
+              <p class="text-sakura-900/80 text-sm sm:text-base leading-relaxed">
+                Một chút ngại ngùng, vài câu nói lắp bắp nhưng lại ngập tràn tiếng cười. Chỉ cần ngồi cạnh em, nghe em kể về những điều nhỏ nhặt thường ngày, thời gian dường như cũng muốn chậm lại.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- MILESTONE 03 -->
+        <article class="milestone-item relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14 items-center">
+          <div class="milestone-node hidden md:flex items-center justify-center absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white border-2 border-sakura-500 text-sakura-600 timeline-heart-pulse z-20">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+          <!-- Image Card -->
+          <div class="milestone-image md:pr-6">
+            <button
+              type="button"
+              class="lightbox-trigger group relative block w-full overflow-hidden rounded-3xl shadow-xl shadow-sakura-600/10 border-4 border-white/90 focus:outline-none"
+              data-caption="03. Cái Nắm Tay Đầu Tiên — Hơi ấm nhỏ bé nhưng đủ làm dịu cả thế giới."
+            >
+              <img
+                src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80"
+                alt="Cái Nắm Tay Đầu Tiên"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22600%22 viewBox=%220 0 800 600%22><rect width=%22800%22 height=%22600%22 fill=%22%23ffe4e9%22/><path d=%22M400 370 C320 300 260 250 260 195 C260 155 292 125 330 125 C362 125 388 145 400 172 C412 145 438 125 470 125 C508 125 540 155 540 195 C540 250 480 300 400 370 Z%22 fill=%22%23e11d48%22 opacity=%220.8%22/><text x=%22400%22 y=%22445%22 font-family=%22sans-serif%22 font-size=%2226%22 font-weight=%22bold%22 fill=%22%234a1525%22 text-anchor=%22middle%22>03. Cái Nắm Tay Đầu Tiên</text></svg>';"
+                class="w-full h-64 sm:h-80 object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-sakura-900/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-end p-4">
+                <span class="px-3 py-1 rounded-full bg-white/90 text-sakura-900 text-xs font-medium backdrop-blur-sm">Phóng to ảnh</span>
+              </div>
+            </button>
+          </div>
+          <!-- Message Card -->
+          <div class="milestone-message md:pl-6">
+            <div class="glass-card rounded-2xl p-6 sm:p-8">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sakura-100 text-sakura-600 text-xs font-semibold tracking-wider uppercase mb-3">
+                <span>03</span> • <span>Tháng Thứ 4</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-bold text-sakura-900 mb-3">
+                Cái Nắm Tay Đầu Tiên
+              </h3>
+              <p class="text-sakura-900/80 text-sm sm:text-base leading-relaxed">
+                Khoảnh khắc những ngón tay khẽ đan vào nhau dưới ánh đèn phố dịu nhẹ, mọi lo âu dường như tan biến. Từ giây phút ấy, anh biết mình muốn nắm chặt bàn tay này đi qua thật nhiều mùa gió nữa.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- MILESTONE 04 -->
+        <article class="milestone-item relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14 items-center">
+          <div class="milestone-node hidden md:flex items-center justify-center absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white border-2 border-sakura-500 text-sakura-600 timeline-heart-pulse z-20">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+          <!-- Image Card -->
+          <div class="milestone-image md:order-2 md:pl-6">
+            <button
+              type="button"
+              class="lightbox-trigger group relative block w-full overflow-hidden rounded-3xl shadow-xl shadow-sakura-600/10 border-4 border-white/90 focus:outline-none"
+              data-caption="04. Chuyến Đi Cùng Nhau — Đích đến đẹp nhất là khi có em ngồi kế bên."
+            >
+              <img
+                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
+                alt="Chuyến Đi Cùng Nhau"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22600%22 viewBox=%220 0 800 600%22><rect width=%22800%22 height=%22600%22 fill=%22%23ffe4e9%22/><path d=%22M400 370 C320 300 260 250 260 195 C260 155 292 125 330 125 C362 125 388 145 400 172 C412 145 438 125 470 125 C508 125 540 155 540 195 C540 250 480 300 400 370 Z%22 fill=%22%23e11d48%22 opacity=%220.8%22/><text x=%22400%22 y=%22445%22 font-family=%22sans-serif%22 font-size=%2226%22 font-weight=%22bold%22 fill=%22%234a1525%22 text-anchor=%22middle%22>04. Chuyến Đi Cùng Nhau</text></svg>';"
+                class="w-full h-64 sm:h-80 object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-sakura-900/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-end p-4">
+                <span class="px-3 py-1 rounded-full bg-white/90 text-sakura-900 text-xs font-medium backdrop-blur-sm">Phóng to ảnh</span>
+              </div>
+            </button>
+          </div>
+          <!-- Message Card -->
+          <div class="milestone-message md:order-1 md:pr-6">
+            <div class="glass-card rounded-2xl p-6 sm:p-8">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sakura-100 text-sakura-600 text-xs font-semibold tracking-wider uppercase mb-3">
+                <span>04</span> • <span>Tháng Thứ 7</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-bold text-sakura-900 mb-3">
+                Chuyến Đi Cùng Nhau
+              </h3>
+              <p class="text-sakura-900/80 text-sm sm:text-base leading-relaxed">
+                Cùng nhau đón bình minh, lạc đường vài lần rồi lại bật cười khúc khích. Hóa ra đi đâu không quan trọng, điều tuyệt vời nhất luôn là được ngắm nhìn thế giới rộng lớn này cùng với em.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- MILESTONE 05 -->
+        <article class="milestone-item relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14 items-center">
+          <div class="milestone-node hidden md:flex items-center justify-center absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white border-2 border-sakura-500 text-sakura-600 timeline-heart-pulse z-20">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+          <!-- Image Card -->
+          <div class="milestone-image md:pr-6">
+            <button
+              type="button"
+              class="lightbox-trigger group relative block w-full overflow-hidden rounded-3xl shadow-xl shadow-sakura-600/10 border-4 border-white/90 focus:outline-none"
+              data-caption="05. Những Ngày Bình Yên — Chẳng cần ồn ào, chỉ cần có nhau."
+            >
+              <img
+                src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=900&q=80"
+                alt="Những Ngày Bình Yên"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22600%22 viewBox=%220 0 800 600%22><rect width=%22800%22 height=%22600%22 fill=%22%23ffe4e9%22/><path d=%22M400 370 C320 300 260 250 260 195 C260 155 292 125 330 125 C362 125 388 145 400 172 C412 145 438 125 470 125 C508 125 540 155 540 195 C540 250 480 300 400 370 Z%22 fill=%22%23e11d48%22 opacity=%220.8%22/><text x=%22400%22 y=%22445%22 font-family=%22sans-serif%22 font-size=%2226%22 font-weight=%22bold%22 fill=%22%234a1525%22 text-anchor=%22middle%22>05. Những Ngày Bình Yên</text></svg>';"
+                class="w-full h-64 sm:h-80 object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-sakura-900/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-end p-4">
+                <span class="px-3 py-1 rounded-full bg-white/90 text-sakura-900 text-xs font-medium backdrop-blur-sm">Phóng to ảnh</span>
+              </div>
+            </button>
+          </div>
+          <!-- Message Card -->
+          <div class="milestone-message md:pl-6">
+            <div class="glass-card rounded-2xl p-6 sm:p-8">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sakura-100 text-sakura-600 text-xs font-semibold tracking-wider uppercase mb-3">
+                <span>05</span> • <span>Tháng Thứ 10</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-bold text-sakura-900 mb-3">
+                Những Ngày Bình Yên
+              </h3>
+              <p class="text-sakura-900/80 text-sm sm:text-base leading-relaxed">
+                Không cần những điều quá lớn lao, chỉ là bữa cơm tối ấm nóng, một bộ phim cuối tuần và cái ôm thật chặt sau ngày dài mệt mỏi. Em chính là định nghĩa trọn vẹn nhất của hai chữ bình yên.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- MILESTONE 06 -->
+        <article class="milestone-item relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14 items-center">
+          <div class="milestone-node hidden md:flex items-center justify-center absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white border-2 border-sakura-500 text-sakura-600 timeline-heart-pulse z-20">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+          <!-- Image Card -->
+          <div class="milestone-image md:order-2 md:pl-6">
+            <button
+              type="button"
+              class="lightbox-trigger group relative block w-full overflow-hidden rounded-3xl shadow-xl shadow-sakura-600/10 border-4 border-white/90 focus:outline-none"
+              data-caption="06. 365 Ngày Yêu Thương — Một năm trọn vẹn và nhiều năm sau nữa."
+            >
+              <img
+                src="https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?auto=format&fit=crop&w=900&q=80"
+                alt="365 Ngày Yêu Thương"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22600%22 viewBox=%220 0 800 600%22><rect width=%22800%22 height=%22600%22 fill=%22%23ffe4e9%22/><path d=%22M400 370 C320 300 260 250 260 195 C260 155 292 125 330 125 C362 125 388 145 400 172 C412 145 438 125 470 125 C508 125 540 155 540 195 C540 250 480 300 400 370 Z%22 fill=%22%23e11d48%22 opacity=%220.8%22/><text x=%22400%22 y=%22445%22 font-family=%22sans-serif%22 font-size=%2226%22 font-weight=%22bold%22 fill=%22%234a1525%22 text-anchor=%22middle%22>06. 365 Ngày Yêu Thương</text></svg>';"
+                class="w-full h-64 sm:h-80 object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-sakura-900/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-end p-4">
+                <span class="px-3 py-1 rounded-full bg-white/90 text-sakura-900 text-xs font-medium backdrop-blur-sm">Phóng to ảnh</span>
+              </div>
+            </button>
+          </div>
+          <!-- Message Card -->
+          <div class="milestone-message md:order-1 md:pr-6">
+            <div class="glass-card rounded-2xl p-6 sm:p-8">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sakura-100 text-sakura-600 text-xs font-semibold tracking-wider uppercase mb-3">
+                <span>06</span> • <span>Ngày Thứ 365</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-bold text-sakura-900 mb-3">
+                365 Ngày Yêu Thương
+              </h3>
+              <p class="text-sakura-900/80 text-sm sm:text-base leading-relaxed">
+                Một năm đã trôi qua thật nhanh nhưng cũng thật sâu đậm. Cảm ơn em vì đã luôn kiên nhẫn, dịu dàng và cùng anh trưởng thành. Chúc mừng kỷ niệm 1 năm của đôi mình — và mong rằng chúng ta sẽ còn đón thật nhiều mùa hoa anh đào bên nhau!
+              </p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. 3D ENVELOPE & HANDWRITTEN LETTER SECTION
+       ========================================================= -->
+  <section id="letter-section" class="relative py-24 sm:py-32 px-4 sm:px-6 overflow-hidden">
+    <div class="max-w-3xl mx-auto text-center relative z-10">
+      <p class="text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase text-sakura-600 mb-3">
+        Lời Nhắn Cuối Trang
+      </p>
+      <h2 class="text-3xl sm:text-5xl font-extrabold text-sakura-900 mb-4">
+        Gửi Người Thương
+      </h2>
+      <p class="text-sakura-900/75 text-sm sm:text-base mb-16 sm:mb-24 max-w-lg mx-auto">
+        Chạm vào con dấu sáp trái tim trên phong bì để mở lá thư tay anh viết riêng cho em nhân ngày kỷ niệm 1 năm của chúng mình.
+      </p>
+
+      <!-- 3D Envelope Scene -->
+      <div class="envelope-scene pt-24 sm:pt-32 pb-10">
+        <div id="envelopeWrapper" class="envelope-wrapper" role="button" tabindex="0" aria-label="Mở phong bì thư tình">
+          <div class="envelope-back"></div>
+
+          <!-- Handwritten Letter Sheet -->
+          <div class="letter-sheet text-left">
+            <div class="flex items-center justify-between border-b border-sakura-200/70 pb-2 mb-4">
+              <span class="font-hand text-xl sm:text-2xl font-bold text-sakura-600">Gửi em yêu của anh,</span>
+              <span class="text-xs text-sakura-900/50 font-medium">365 Ngày ♥</span>
+            </div>
+            <div class="font-hand text-xl sm:text-2xl text-sakura-900 leading-[32px] space-y-3">
+              <p>
+                Vậy là chúng mình đã chính thức đi cùng nhau trọn vẹn 1 năm rồi đấy! 365 ngày qua có nắng, có mưa, có những lúc giận hờn vu vơ nhưng sau tất cả, điều đọng lại nhiều nhất vẫn là cảm giác hạnh phúc khi có em ở bên.
+              </p>
+              <p>
+                Cảm ơn em vì đã luôn là cô gái ấm áp, đáng yêu và luôn tin tưởng anh. Anh không hứa sẽ mang cả thế giới đến cho em, nhưng anh hứa sẽ luôn nắm chặt tay em, lắng nghe và thương em nhiều hơn qua từng ngày.
+              </p>
+              <p class="pt-2 text-right font-semibold text-sakura-600">
+                Yêu em thật nhiều,<br />
+                Người luôn bên em ♥
+              </p>
+            </div>
+          </div>
+
+          <!-- Front Pocket -->
+          <div class="envelope-pocket">
+            <div class="pocket-left"></div>
+            <div class="pocket-right"></div>
+            <div class="pocket-bottom"></div>
+          </div>
+
+          <!-- 3D Rotating Flap -->
+          <div class="envelope-flap">
+            <div class="flap-front"></div>
+            <div class="flap-back"></div>
+          </div>
+
+          <!-- Heart Wax Seal -->
+          <div class="wax-seal" aria-hidden="true">
+            <svg class="w-6 h-6 text-sakura-100 fill-current drop-shadow" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Envelope Action Button -->
+      <div class="mt-8 flex justify-center">
+        <button
+          id="toggleEnvelopeBtn"
+          type="button"
+          class="px-7 py-3.5 rounded-full bg-sakura-600 hover:bg-sakura-500 active:scale-95 text-white font-medium text-sm sm:text-base shadow-lg shadow-sakura-600/25 transition-all flex items-center gap-2"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <span id="toggleEnvelopeText">Mở Lá Thư Tay</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimalist Footer -->
+  <footer class="py-10 text-center text-xs sm:text-sm text-sakura-900/60 border-t border-sakura-200/60">
+    <p>Được viết bằng tất cả yêu thương • Kỷ niệm 1 Năm Bên Nhau ♥</p>
+  </footer>
+
+  <!-- =========================================================
+       IMAGE LIGHTBOX MODAL
+       ========================================================= -->
+  <div
+    id="lightboxModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-sakura-900/80 backdrop-blur-md p-4 transition-opacity duration-300"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="relative max-w-4xl w-full flex flex-col items-center">
+      <button
+        id="lightboxClose"
+        type="button"
+        class="absolute -top-12 right-0 w-10 h-10 rounded-full bg-white/95 text-sakura-900 hover:bg-sakura-600 hover:text-white flex items-center justify-center shadow-lg transition-colors"
+        aria-label="Đóng ảnh"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <img
+        id="lightboxImg"
+        src=""
+        alt="Ảnh kỷ niệm"
+        class="max-h-[78vh] w-auto rounded-3xl shadow-2xl border-4 border-white/90 object-contain"
+      />
+      <p id="lightboxCaption" class="mt-4 text-white/95 text-sm sm:text-base font-medium text-center px-4"></p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       5. FLOATING MINI MUSIC PLAYER (WEB AUDIO + MP3 UPLOAD)
+       ========================================================= -->
+  <div
+    id="musicToast"
+    class="fixed bottom-24 right-4 sm:right-6 z-50 glass-pill px-4 py-2 rounded-full text-xs font-medium text-sakura-900 opacity-0 translate-y-2 pointer-events-none transition-all duration-500"
+  >
+    🎵 Chạm hoặc cuộn trang để bật giai điệu tình yêu
+  </div>
+
+  <div
+    id="musicPlayer"
+    class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 glass-pill rounded-full p-2 pr-4 flex items-center gap-3 max-w-[calc(100vw-2rem)]"
+  >
+    <!-- Spinning Vinyl Disc + Play/Pause Toggle -->
+    <button
+      id="musicToggleBtn"
+      type="button"
+      class="relative w-11 h-11 rounded-full bg-gradient-to-tr from-sakura-600 to-sakura-400 flex items-center justify-center shadow-md shrink-0 focus:outline-none group"
+      aria-label="Bật hoặc tắt nhạc nền"
+    >
+      <div
+        id="vinylDisc"
+        class="w-9 h-9 rounded-full bg-sakura-900 flex items-center justify-center animate-spin-vinyl paused-spin border border-sakura-300/40"
+      >
+        <div class="w-3 h-3 rounded-full bg-sakura-200 border-2 border-sakura-600"></div>
+      </div>
+      <span
+        id="playPauseIcon"
+        class="absolute inset-0 flex items-center justify-center bg-sakura-900/25 rounded-full text-white opacity-0 group-hover:opacity-100 transition-opacity"
+      >
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </span>
+    </button>
+
+    <!-- Track Info, Equalizer & Volume -->
+    <div class="flex flex-col min-w-0">
+      <div class="flex items-center gap-2">
+        <div id="equalizerBars" class="flex items-end gap-[2.5px] h-4 shrink-0" aria-hidden="true">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </div>
+        <span id="trackTitle" class="text-xs sm:text-sm font-semibold text-sakura-900 truncate max-w-[120px] sm:max-w-[150px]">
+          Giai Điệu 365 Ngày
+        </span>
+        <span id="musicStatusDot" class="w-2 h-2 rounded-full bg-sakura-300 shrink-0"></span>
+      </div>
+      <div class="flex items-center gap-2 mt-1">
+        <input
+          id="volumeSlider"
+          type="range"
+          min="0"
+          max="1"
+          step="0.02"
+          value="0.55"
+          class="sakura-range w-20 sm:w-24"
+          aria-label="Âm lượng nhạc"
+        />
+        <label
+          for="mp3Upload"
+          title="Chọn file nhạc MP3 từ máy"
+          class="cursor-pointer p-1 rounded-full hover:bg-sakura-100 text-sakura-600 transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 12V4m0 0l-3.5 3.5M12 4l3.5 3.5"/>
+          </svg>
+          <input id="mp3Upload" type="file" accept="audio/*" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       COMPLETE ZERO-ERROR JAVASCRIPT
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      /* =========================================================
+         HELPER: DRAW A SMOOTH HEART ON ANY 2D CANVAS
+         ========================================================= */
+      function drawHeart(ctx, x, y, size, rotation, color, alpha) {
+        if (!ctx || alpha <= 0.01 || size <= 0.2) return;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rotation);
+        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const s = size * 0.5;
+        ctx.moveTo(0, s * 0.35);
+        ctx.bezierCurveTo(-s, -s * 0.45, -s * 1.4, s * 0.65, 0, s * 1.45);
+        ctx.bezierCurveTo(s * 1.4, s * 0.65, s, -s * 0.45, 0, s * 0.35);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      /* =========================================================
+         1. HERO SECTION: "YÊU EM" HEART PARTICLES + DOCK-TO-TOP PILL
+         ========================================================= */
+      const heroCanvas = document.getElementById('heroHeartCanvas');
+      const heroCtx = heroCanvas ? heroCanvas.getContext('2d') : null;
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      const heroScrollHint = document.getElementById('hero-scroll-hint');
+
+      const heroPalette = ['#e11d48', '#f43f67', '#fb718e', '#fda4b5', '#be123c', '#ff6b9a'];
+      let heroParticles = [];
+      let heroProgress = 0;
+      let heroWidth = Math.max(1, window.innerWidth);
+      let heroHeight = Math.max(1, window.innerHeight);
+
+      function updateSubtitleDockPosition(progress) {
+        if (!heroSubtitle) return;
+        const startTop = window.innerHeight * 0.62;
+        const endTop = 18;
+        const clampedP = Math.max(0, Math.min(1, progress));
+        const easeP = clampedP < 0.5
+          ? 4 * clampedP * clampedP * clampedP
+          : 1 - Math.pow(-2 * clampedP + 2, 3) / 2;
+        const currentTop = startTop + (endTop - startTop) * easeP;
+
+        heroSubtitle.style.top = `${currentTop}px`;
+        heroSubtitle.style.transform = 'translate3d(-50%, 0, 0) scale(1)';
+      }
+
+      function buildHeroParticles() {
+        if (!heroCanvas || !heroCtx) return;
+        const w = Math.floor(window.innerWidth);
+        const h = Math.floor(window.innerHeight);
+        if (w <= 0 || h <= 0) return;
+
+        heroWidth = w;
+        heroHeight = h;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        heroCanvas.width = heroWidth * dpr;
+        heroCanvas.height = heroHeight * dpr;
+        heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const offCanvas = document.createElement('canvas');
+        offCanvas.width = heroWidth;
+        offCanvas.height = heroHeight;
+        const offCtx = offCanvas.getContext('2d');
+        if (!offCtx) return;
+
+        const fontSize = Math.max(24, Math.min(heroWidth * 0.19, heroHeight * 0.24, 195));
+        const textCenterY = heroHeight * 0.40;
+
+        offCtx.fillStyle = '#000000';
+        offCtx.textAlign = 'center';
+        offCtx.textBaseline = 'middle';
+        offCtx.font = `900 ${fontSize}px "Be Vietnam Pro", sans-serif`;
+        offCtx.fillText('YÊU EM', heroWidth / 2, textCenterY);
+
+        let imgData;
+        try {
+          imgData = offCtx.getImageData(0, 0, heroWidth, heroHeight).data;
+        } catch (err) {
+          return;
+        }
+
+        const gap = heroWidth < 640 ? 6 : heroWidth < 1024 ? 7 : 8;
+        const particles = [];
+
+        for (let y = 0; y < heroHeight; y += gap) {
+          for (let x = 0; x < heroWidth; x += gap) {
+            const alpha = imgData[(y * heroWidth + x) * 4 + 3];
+            if (alpha > 128) {
+              const angle = Math.random() * Math.PI * 2;
+              const speed = 130 + Math.random() * (heroWidth * 0.38);
+              const upwardBias = -65 - Math.random() * 165;
+              particles.push({
+                originX: x,
+                originY: y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed + upwardBias,
+                size: (heroWidth < 640 ? 4.8 : 6.4) + Math.random() * 2.8,
+                rotSpeed: (Math.random() - 0.5) * 5.5,
+                baseRot: (Math.random() - 0.5) * 0.25,
+                delay: Math.random() * 0.18,
+                color: heroPalette[Math.floor(Math.random() * heroPalette.length)],
+              });
+            }
+          }
+        }
+        heroParticles = particles;
+        updateSubtitleDockPosition(heroProgress);
+        renderHeroCanvas();
+      }
+
+      function renderHeroCanvas() {
+        if (!heroCtx) return;
+        heroCtx.clearRect(0, 0, heroWidth, heroHeight);
+        const p = Math.max(0, Math.min(1, heroProgress));
+
+        for (let i = 0; i < heroParticles.length; i++) {
+          const pt = heroParticles[i];
+          if (p <= 0.002) {
+            drawHeart(heroCtx, pt.originX, pt.originY, pt.size, pt.baseRot, pt.color, 1);
+            continue;
+          }
+
+          const localP = Math.max(0, Math.min(1, (p - pt.delay) / (1 - pt.delay)));
+          const easeOut = 1 - Math.pow(1 - localP, 2.1);
+
+          const x = pt.originX + pt.vx * easeOut;
+          const y = pt.originY + pt.vy * easeOut;
+          const scale = 1 - localP * 0.6;
+          const opacity = 1 - Math.pow(localP, 1.35);
+          const rot = pt.baseRot + pt.rotSpeed * easeOut;
+
+          drawHeart(heroCtx, x, y, pt.size * scale, rot, pt.color, opacity);
+        }
+      }
+
+      const heroState = { progress: 0 };
+      gsap.to(heroState, {
+        progress: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#hero-track',
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.6,
+          onUpdate: (self) => {
+            heroProgress = window.scrollY <= 2 ? 0 : self.progress;
+            renderHeroCanvas();
+            updateSubtitleDockPosition(heroProgress);
+            if (heroScrollHint) {
+              heroScrollHint.style.opacity = Math.max(0, 1 - heroProgress * 5);
+            }
+          },
+        },
+      });
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY <= 1 && heroProgress !== 0) {
+          heroProgress = 0;
+          heroState.progress = 0;
+          renderHeroCanvas();
+          updateSubtitleDockPosition(0);
+          if (heroScrollHint) heroScrollHint.style.opacity = 1;
+        }
+      }, { passive: true });
+
+      /* =========================================================
+         2. CONNECTED TIMELINE (WINDING SVG THREAD + 0.3s STAGGER)
+         ========================================================= */
+      const timelineContainer = document.getElementById('timeline-container');
+      const timelineSvg = document.getElementById('timeline-svg');
+      const pathBg = document.getElementById('timeline-path-bg');
+      const pathActive = document.getElementById('timeline-path-active');
+      let timelineScrollTween = null;
+
+      function buildTimelineSVGPath() {
+        if (!timelineContainer || !timelineSvg || !pathBg || !pathActive) return;
+        const rect = timelineContainer.getBoundingClientRect();
+        const width = rect.width;
+        const height = rect.height;
+        if (width <= 0 || height <= 0) return;
+
+        timelineSvg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+
+        const items = timelineContainer.querySelectorAll('.milestone-item');
+        if (!items.length) return;
+
+        const points = [];
+        const isDesktop = window.innerWidth >= 768;
+
+        items.forEach((item, idx) => {
+          const itemRect = item.getBoundingClientRect();
+          const relY = itemRect.top - rect.top + itemRect.height * 0.5;
+          let relX;
+          if (isDesktop) {
+            const waveOffset = Math.min(85, width * 0.08);
+            relX = width * 0.5 + (idx % 2 === 0 ? -waveOffset : waveOffset);
+          } else {
+            relX = idx % 2 === 0 ? 22 : width - 22;
+          }
+          points.push({ x: relX, y: relY });
+        });
+
+        let d = `M ${width * 0.5} 0 `;
+        if (points.length > 0) {
+          d += `C ${width * 0.5} ${points[0].y * 0.45}, ${points[0].x} ${points[0].y * 0.55}, ${points[0].x} ${points[0].y} `;
+        }
+
+        for (let i = 0; i < points.length - 1; i++) {
+          const p1 = points[i];
+          const p2 = points[i + 1];
+          const midY = (p1.y + p2.y) * 0.5;
+          d += `C ${p1.x} ${midY}, ${p2.x} ${midY}, ${p2.x} ${p2.y} `;
+        }
+
+        if (points.length > 0) {
+          const last = points[points.length - 1];
+          d += `C ${last.x} ${(last.y + height) * 0.5}, ${width * 0.5} ${(last.y + height) * 0.5}, ${width * 0.5} ${height}`;
+        }
+
+        pathBg.setAttribute('d', d);
+        pathActive.setAttribute('d', d);
+
+        try {
+          const totalLength = pathActive.getTotalLength();
+          if (totalLength > 0) {
+            pathActive.style.strokeDasharray = `${totalLength}`;
+            pathActive.style.strokeDashoffset = `${totalLength}`;
+
+            if (timelineScrollTween) {
+              if (timelineScrollTween.scrollTrigger) timelineScrollTween.scrollTrigger.kill();
+              timelineScrollTween.kill();
+            }
+
+            timelineScrollTween = gsap.to(pathActive, {
+              strokeDashoffset: 0,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '#timeline-container',
+                start: 'top 72%',
+                end: 'bottom 78%',
+                scrub: 0.7,
+              },
+            });
+          }
+        } catch (err) {
+          // Safe fallback if SVG path length cannot be computed yet
+        }
+      }
+
+      function initMilestoneAnimations() {
+        const items = document.querySelectorAll('.milestone-item');
+        items.forEach((item) => {
+          const imgBox = item.querySelector('.milestone-image');
+          const msgBox = item.querySelector('.milestone-message');
+          const node = item.querySelector('.milestone-node');
+          if (!imgBox || !msgBox) return;
+
+          gsap.set(imgBox, { opacity: 0, y: 36, scale: 0.96 });
+          gsap.set(msgBox, { opacity: 0, y: 28 });
+          if (node) gsap.set(node, { scale: 0.4, opacity: 0 });
+
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: item,
+              start: 'top 82%',
+              toggleActions: 'play none none reverse',
+            },
+          });
+
+          // Image reveals smoothly first
+          tl.to(imgBox, {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.65,
+            ease: 'power3.out',
+          }, 0);
+
+          if (node) {
+            tl.to(node, {
+              scale: 1,
+              opacity: 1,
+              duration: 0.45,
+              ease: 'back.out(1.8)',
+            }, 0.1);
+          }
+
+          // Message appears strictly 0.3s after image starts appearing
+          tl.to(msgBox, {
+            opacity: 1,
+            y: 0,
+            duration: 0.65,
+            ease: 'power3.out',
+          }, 0.3);
+        });
+      }
+
+      /* =========================================================
+         LIGHTBOX MODAL FOR TIMELINE IMAGES
+         ========================================================= */
+      const lightboxModal = document.getElementById('lightboxModal');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxClose = document.getElementById('lightboxClose');
+
+      document.querySelectorAll('.lightbox-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const img = btn.querySelector('img');
+          if (!img || !lightboxModal || !lightboxImg) return;
+          lightboxImg.src = img.src;
+          if (lightboxCaption) {
+            lightboxCaption.textContent = btn.getAttribute('data-caption') || '';
+          }
+          lightboxModal.classList.remove('hidden');
+          lightboxModal.classList.add('flex');
+        });
+      });
+
+      function closeLightbox() {
+        if (!lightboxModal) return;
+        lightboxModal.classList.add('hidden');
+        lightboxModal.classList.remove('flex');
+      }
+
+      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (lightboxModal) {
+        lightboxModal.addEventListener('click', (e) => {
+          if (e.target === lightboxModal) closeLightbox();
+        });
+      }
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+      /* =========================================================
+         3. 3D ENVELOPE & HANDWRITTEN LETTER INTERACTION
+         ========================================================= */
+      const envelopeWrapper = document.getElementById('envelopeWrapper');
+      const toggleEnvelopeBtn = document.getElementById('toggleEnvelopeBtn');
+      const toggleEnvelopeText = document.getElementById('toggleEnvelopeText');
+      let isEnvelopeOpen = false;
+
+      function toggleEnvelope() {
+        if (!envelopeWrapper) return;
+        isEnvelopeOpen = !isEnvelopeOpen;
+        envelopeWrapper.classList.toggle('is-open', isEnvelopeOpen);
+        if (toggleEnvelopeText) {
+          toggleEnvelopeText.textContent = isEnvelopeOpen ? 'Gấp Lại Phong Bì' : 'Mở Lá Thư Tay';
+        }
+        if (isEnvelopeOpen) {
+          const rect = envelopeWrapper.getBoundingClientRect();
+          spawnBurstHearts(rect.left + rect.width * 0.5, rect.top + rect.height * 0.45, 22);
+        }
+      }
+
+      if (envelopeWrapper) {
+        envelopeWrapper.addEventListener('click', toggleEnvelope);
+        envelopeWrapper.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleEnvelope();
+          }
+        });
+      }
+      if (toggleEnvelopeBtn) {
+        toggleEnvelopeBtn.addEventListener('click', toggleEnvelope);
+      }
+
+      /* =========================================================
+         4. FLOATING HEARTS CANVAS (SYNCHRONIZED WITH USER INPUT)
+         ========================================================= */
+      const floatCanvas = document.getElementById('floatingHeartsCanvas');
+      const floatCtx = floatCanvas ? floatCanvas.getContext('2d') : null;
+      let fWidth = Math.max(1, window.innerWidth);
+      let fHeight = Math.max(1, window.innerHeight);
+
+      const ambientHearts = [];
+      const burstHearts = [];
+      const floatColors = ['rgba(225, 29, 72, 0.35)', 'rgba(244, 63, 103, 0.32)', 'rgba(251, 113, 142, 0.38)', 'rgba(253, 164, 181, 0.45)'];
+
+      let lastScrollY = window.scrollY;
+      let scrollVelocity = 0;
+      const pointer = { x: -999, y: -999, vx: 0, vy: 0, active: false };
+
+      function resizeFloatingCanvas() {
+        if (!floatCanvas || !floatCtx) return;
+        const w = Math.floor(window.innerWidth);
+        const h = Math.floor(window.innerHeight);
+        if (w <= 0 || h <= 0) return;
+        fWidth = w;
+        fHeight = h;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        floatCanvas.width = fWidth * dpr;
+        floatCanvas.height = fHeight * dpr;
+        floatCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initAmbientHearts() {
+        ambientHearts.length = 0;
+        const count = fWidth < 640 ? 22 : 34;
+        for (let i = 0; i < count; i++) {
+          ambientHearts.push({
+            x: Math.random() * fWidth,
+            y: Math.random() * fHeight,
+            size: 8 + Math.random() * 11,
+            speedY: -(0.35 + Math.random() * 0.55),
+            driftX: (Math.random() - 0.5) * 0.4,
+            vx: 0,
+            vy: 0,
+            rot: (Math.random() - 0.5) * 0.5,
+            phase: Math.random() * Math.PI * 2,
+            baseAlpha: 0.35 + Math.random() * 0.4,
+            currentAlpha: 0.5,
+            color: floatColors[i % floatColors.length],
+          });
+        }
+      }
+
+      function spawnBurstHearts(cx, cy, count) {
+        const solidColors = ['#e11d48', '#f43f67', '#fb718e', '#fda4b5'];
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.6 + Math.random() * 4.2;
+          burstHearts.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.5,
+            size: 7 + Math.random() * 8,
+            rot: (Math.random() - 0.5) * 0.6,
+            rotSpeed: (Math.random() - 0.5) * 0.12,
+            alpha: 0.95,
+            color: solidColors[i % solidColors.length],
+          });
+        }
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        if (pointer.active) {
+          pointer.vx = e.clientX - pointer.x;
+          pointer.vy = e.clientY - pointer.y;
+        }
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+      }, { passive: true });
+
+      window.addEventListener('pointerdown', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+        spawnBurstHearts(e.clientX, e.clientY, 7);
+      }, { passive: true });
+
+      function animateFloatingHearts() {
+        if (!floatCtx) return;
+        floatCtx.clearRect(0, 0, fWidth, fHeight);
+
+        const currentScrollY = window.scrollY;
+        const deltaScroll = currentScrollY - lastScrollY;
+        lastScrollY = currentScrollY;
+        scrollVelocity = scrollVelocity * 0.82 + deltaScroll * 0.18;
+        const absScroll = Math.abs(scrollVelocity);
+
+        const scrollDamp = Math.max(0.18, 1 - absScroll * 0.04);
+        const scrollAlphaFactor = Math.max(0.4, 1 - absScroll * 0.02);
+
+        for (let i = 0; i < ambientHearts.length; i++) {
+          const h = ambientHearts[i];
+          h.phase += 0.015;
+
+          if (pointer.active) {
+            const dx = h.x - pointer.x;
+            const dy = h.y - pointer.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < 18000 && distSq > 1) {
+              const dist = Math.sqrt(distSq);
+              const force = (1 - dist / 135) * 0.45;
+              h.vx += (dx / dist) * force + pointer.vx * 0.012;
+              h.vy += (dy / dist) * force + pointer.vy * 0.012;
+            }
+          }
+
+          h.vx *= 0.94;
+          h.vy *= 0.94;
+
+          h.x += (h.driftX + Math.sin(h.phase) * 0.35) * scrollDamp + h.vx;
+          h.y += h.speedY * scrollDamp - scrollVelocity * 0.14 + h.vy;
+
+          const targetAlpha = h.baseAlpha * scrollAlphaFactor;
+          h.currentAlpha += (targetAlpha - h.currentAlpha) * 0.1;
+
+          if (h.y < -30) h.y = fHeight + 30;
+          if (h.y > fHeight + 30) h.y = -30;
+          if (h.x < -30) h.x = fWidth + 30;
+          if (h.x > fWidth + 30) h.x = -30;
+
+          const tilt = h.rot + Math.sin(h.phase) * 0.18 + h.vx * 0.05;
+          drawHeart(floatCtx, h.x, h.y, h.size, tilt, h.color, h.currentAlpha);
+        }
+
+        for (let i = burstHearts.length - 1; i >= 0; i--) {
+          const b = burstHearts[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vy += 0.06;
+          b.vx *= 0.98;
+          b.rot += b.rotSpeed;
+          b.alpha -= 0.022;
+          b.size *= 0.992;
+
+          if (b.alpha <= 0.02) {
+            burstHearts.splice(i, 1);
+          } else {
+            drawHeart(floatCtx, b.x, b.y, b.size, b.rot, b.color, b.alpha);
+          }
+        }
+
+        pointer.vx *= 0.8;
+        pointer.vy *= 0.8;
+
+        requestAnimationFrame(animateFloatingHearts);
+      }
+
+      /* =========================================================
+         5. BACKGROUND MUSIC PLAYER (WEB AUDIO PIANO/MUSIC-BOX + MP3)
+         ========================================================= */
+      const musicToggleBtn = document.getElementById('musicToggleBtn');
+      const vinylDisc = document.getElementById('vinylDisc');
+      const equalizerBars = document.getElementById('equalizerBars');
+      const playPauseIcon = document.getElementById('playPauseIcon');
+      const trackTitle = document.getElementById('trackTitle');
+      const musicStatusDot = document.getElementById('musicStatusDot');
+      const volumeSlider = document.getElementById('volumeSlider');
+      const mp3Upload = document.getElementById('mp3Upload');
+      const musicToast = document.getElementById('musicToast');
+
+      let audioCtx = null;
+      let masterGain = null;
+      let isPlaying = false;
+      let synthTimer = null;
+      let stepIndex = 0;
+
+      let customAudio = null;
+      let usingCustomMP3 = false;
+
+      const melodyNotes = [
+        { f: 261.63, d: 1.4 }, { f: 329.63, d: 1.2 }, { f: 392.00, d: 1.2 }, { f: 493.88, d: 1.5 },
+        { f: 523.25, d: 1.6 }, { f: 493.88, d: 1.2 }, { f: 392.00, d: 1.4 }, { f: 329.63, d: 1.4 },
+        { f: 196.00, d: 1.4 }, { f: 293.66, d: 1.2 }, { f: 392.00, d: 1.2 }, { f: 493.88, d: 1.5 },
+        { f: 587.33, d: 1.6 }, { f: 493.88, d: 1.2 }, { f: 392.00, d: 1.4 }, { f: 293.66, d: 1.4 },
+        { f: 220.00, d: 1.4 }, { f: 329.63, d: 1.2 }, { f: 392.00, d: 1.2 }, { f: 523.25, d: 1.5 },
+        { f: 659.25, d: 1.6 }, { f: 523.25, d: 1.2 }, { f: 392.00, d: 1.4 }, { f: 329.63, d: 1.4 },
+        { f: 174.61, d: 1.4 }, { f: 261.63, d: 1.2 }, { f: 329.63, d: 1.2 }, { f: 440.00, d: 1.5 },
+        { f: 523.25, d: 1.6 }, { f: 440.00, d: 1.2 }, { f: 329.63, d: 1.4 }, { f: 261.63, d: 1.4 },
+      ];
+
+      function initAudioContext() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          audioCtx = new AudioContextClass();
+          masterGain = audioCtx.createGain();
+          const vol = volumeSlider ? parseFloat(volumeSlider.value) : 0.55;
+          masterGain.gain.value = vol * 0.35;
+          masterGain.connect(audioCtx.destination);
+        }
+      }
+
+      function playWarmNote(freq, duration) {
+        if (!audioCtx || audioCtx.state !== 'running' || !masterGain) return;
+        const now = audioCtx.currentTime;
+
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const noteGain = audioCtx.createGain();
+        const overtoneGain = audioCtx.createGain();
+
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, now);
+
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(freq * 2, now);
+        overtoneGain.gain.setValueAtTime(0.08, now);
+
+        noteGain.gain.setValueAtTime(0.0001, now);
+        noteGain.gain.exponentialRampToValueAtTime(0.45, now + 0.04);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc1.connect(noteGain);
+        osc2.connect(overtoneGain);
+        overtoneGain.connect(noteGain);
+        noteGain.connect(masterGain);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + duration + 0.05);
+        osc2.stop(now + duration + 0.05);
+      }
+
+      function startSynthLoop() {
+        if (synthTimer) clearInterval(synthTimer);
+        const playNext = () => {
+          if (!isPlaying || usingCustomMP3) return;
+          const note = melodyNotes[stepIndex % melodyNotes.length];
+          playWarmNote(note.f, note.d);
+          stepIndex++;
+        };
+        playNext();
+        synthTimer = setInterval(playNext, 540);
+      }
+
+      function updatePlayerUI() {
+        if (isPlaying) {
+          if (vinylDisc) vinylDisc.classList.remove('paused-spin');
+          if (equalizerBars) equalizerBars.classList.add('is-playing');
+          if (musicStatusDot) {
+            musicStatusDot.classList.remove('bg-sakura-300');
+            musicStatusDot.classList.add('bg-sakura-600', 'animate-pulse');
+          }
+          if (playPauseIcon) {
+            playPauseIcon.innerHTML =
+              '<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
+          }
+        } else {
+          if (vinylDisc) vinylDisc.classList.add('paused-spin');
+          if (equalizerBars) equalizerBars.classList.remove('is-playing');
+          if (musicStatusDot) {
+            musicStatusDot.classList.add('bg-sakura-300');
+            musicStatusDot.classList.remove('bg-sakura-600', 'animate-pulse');
+          }
+          if (playPauseIcon) {
+            playPauseIcon.innerHTML =
+              '<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+          }
+        }
+      }
+
+      async function startMusic() {
+        try {
+          if (usingCustomMP3 && customAudio) {
+            await customAudio.play();
+            isPlaying = true;
+            updatePlayerUI();
+            hideToast();
+            return true;
+          } else {
+            initAudioContext();
+            if (!audioCtx) return false;
+            if (audioCtx.state === 'suspended') {
+              await audioCtx.resume();
+            }
+            if (audioCtx.state === 'running') {
+              isPlaying = true;
+              startSynthLoop();
+              updatePlayerUI();
+              hideToast();
+              return true;
+            }
+          }
+        } catch (err) {
+          // Autoplay blocked by browser until user interaction
+        }
+        return false;
+      }
+
+      function pauseMusic() {
+        isPlaying = false;
+        if (synthTimer) clearInterval(synthTimer);
+        if (customAudio) customAudio.pause();
+        updatePlayerUI();
+      }
+
+      function showToast(msg) {
+        if (!musicToast) return;
+        musicToast.textContent = msg;
+        musicToast.classList.remove('opacity-0', 'translate-y-2');
+        musicToast.classList.add('opacity-100', 'translate-y-0');
+      }
+
+      function hideToast() {
+        if (!musicToast) return;
+        musicToast.classList.add('opacity-0', 'translate-y-2');
+        musicToast.classList.remove('opacity-100', 'translate-y-0');
+      }
+
+      if (musicToggleBtn) {
+        musicToggleBtn.addEventListener('click', () => {
+          if (isPlaying) {
+            pauseMusic();
+          } else {
+            startMusic();
+          }
+        });
+      }
+
+      if (volumeSlider) {
+        volumeSlider.addEventListener('input', (e) => {
+          const val = parseFloat(e.target.value);
+          if (masterGain) masterGain.gain.value = val * 0.35;
+          if (customAudio) customAudio.volume = val;
+        });
+      }
+
+      if (mp3Upload) {
+        mp3Upload.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          if (synthTimer) clearInterval(synthTimer);
+          if (customAudio) {
+            customAudio.pause();
+            URL.revokeObjectURL(customAudio.src);
+          }
+          const url = URL.createObjectURL(file);
+          customAudio = new Audio(url);
+          customAudio.loop = true;
+          customAudio.volume = volumeSlider ? parseFloat(volumeSlider.value) : 0.55;
+          usingCustomMP3 = true;
+          if (trackTitle) {
+            trackTitle.textContent = file.name.replace(/\.[^/.]+$/, '');
+          }
+          startMusic();
+        });
+      }
+
+      async function attemptSmartAutoplay() {
+        const started = await startMusic();
+        if (!started) {
+          showToast('🎵 Chạm hoặc cuộn trang để bật giai điệu tình yêu');
+          const unlockEvents = ['click', 'touchstart', 'scroll', 'keydown'];
+          const unlockHandler = async () => {
+            const ok = await startMusic();
+            if (ok) {
+              unlockEvents.forEach((ev) => window.removeEventListener(ev, unlockHandler));
+            }
+          };
+          unlockEvents.forEach((ev) => window.addEventListener(ev, unlockHandler, { passive: true }));
+        }
+      }
+
+      /* =========================================================
+         INITIALIZATION & RESIZE OBSERVER
+         ========================================================= */
+      let resizeTimeout = null;
+      function handleResize() {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(() => {
+          buildHeroParticles();
+          buildTimelineSVGPath();
+          resizeFloatingCanvas();
+          initAmbientHearts();
+          ScrollTrigger.refresh();
+        }, 160);
+      }
+
+      window.addEventListener('resize', handleResize);
+
+      if (typeof ResizeObserver !== 'undefined' && timelineContainer) {
+        const ro = new ResizeObserver(() => {
+          buildTimelineSVGPath();
+        });
+        ro.observe(timelineContainer);
+      }
+
+      window.addEventListener('load', () => {
+        const boot = () => {
+          buildHeroParticles();
+          buildTimelineSVGPath();
+          initMilestoneAnimations();
+          resizeFloatingCanvas();
+          initAmbientHearts();
+          animateFloatingHearts();
+          attemptSmartAutoplay();
+          ScrollTrigger.refresh();
+        };
+
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(boot).catch(boot);
+        } else {
+          boot();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
